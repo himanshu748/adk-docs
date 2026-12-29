@@ -179,12 +179,20 @@ adk eval \
 
 You can override the default user simulator configuration to change the model,
 internal model behavior, and the maximum number of user-agent interactions.
-The below `EvalConfig` shows the default user simulator configuration:
+This configuration keeps the same evaluation criteria and
+sets the user simulator model to `gemini-flash-latest`. To use the SDK's
+default model, omit `model` from `user_simulator_config`.
 
 ```json
 {
   "criteria": {
-    # same as before
+    "hallucinations_v1": {
+      "threshold": 0.5,
+      "evaluate_intermediate_nl_responses": true
+    },
+    "safety_v1": {
+      "threshold": 0.8
+    }
   },
   "user_simulator_config": {
     "model": "gemini-flash-latest",
